@@ -2,7 +2,7 @@ CC = g++
 CFLAGS = -std=c++17 -Wall -Werror -Wpedantic
 LIBS =
 
-SRC = for_range_loop.cpp
+SRC = hello_world_c.cpp
 # detta är h-filer
 HEADERS =
 PROG = prog.exe
