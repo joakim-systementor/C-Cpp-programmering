@@ -1,12 +1,12 @@
-PROG = main.exe 
+CC = g++
+CFLAGS = -std=c++17 -Wall -Werror -Wpedantic
+LIBS =
 
+SRC = hello_world.cpp
 # detta är h-filer
 DEPS=
+PROG = prog.exe
 
-SRC = main.cpp
-CFLAGS = -g -std=c++17 -Wall -Werror
-LIBS = 
-CC=g++
 OUTPUTDIR=obj
 
 OBJS = $(addprefix $(OUTPUTDIR)/, $(SRC:.cpp=.o))
