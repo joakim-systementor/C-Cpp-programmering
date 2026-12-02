@@ -22,7 +22,12 @@ public:
     }
 
     Reading operator+(const Reading& other) const {
-        return Reading{value_ + other.get()};
+        return Reading{value_ + other.value_};
+    }
+
+    Reading& operator+=(const Reading& other) {
+        value_ += other.value_;
+        return *this;
     }
 
     // operator<< ?
@@ -46,12 +51,13 @@ int main(void) {
     Reading reading2{30};
     Reading result_int = reading1 + 50;
     Reading result_reading = reading1 + reading2;
+    reading2 += reading1;
 
     add5(new_value);
     add5(value, other_value);
 
-    std::cout << value << ' ' << other_value << ' ' << reading1.get() 
-              << ' ' << result_int << ' ' << result_reading.get() << std::endl;
+    std::cout << value << ' ' << other_value << ' ' << reading1.get() << ' ' << reading2.get()
+              << ' ' << result_int.get() << ' ' << result_reading.get() << std::endl;
 
     return 0;
 }
