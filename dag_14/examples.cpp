@@ -25,18 +25,26 @@ public:
         return Reading{value_ + other.value_};
     }
 
+    Reading& operator++(void) {
+        value_++;
+        return *this;
+    }
+
     Reading& operator+=(const Reading& other) {
         value_ += other.value_;
         return *this;
     }
 
     // operator<< ?
-    friend std::ostream& operator<<(std::ostream& os, const Reading& reading) {
+    /*friend std::ostream& operator<<(std::ostream& os, const Reading& reading) {
         return os << reading.value_;
-    }
+    }*/
 };
 
 // Det andra sättet att deklarera operator<<
+std::ostream& operator<<(std::ostream& os, const Reading& reading) {
+    return os << reading.get();
+}
 
 void add5(int& value) {
     value += 5;
@@ -61,7 +69,7 @@ int main(void) {
     add5(new_value);
     add5(value, other_value);
 
-    std::cout << value << ' ' << other_value << ' ' << reading1 << ' ' << reading2
+    std::cout << value << ' ' << other_value << ' ' << reading1 << ' ' << ++reading2
               << ' ' << result_int << ' ' << result_reading << std::endl;
 
     return 0;

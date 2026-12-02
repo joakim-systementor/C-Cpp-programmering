@@ -24,9 +24,12 @@ $(OUTPUTDIR)/%.o: %.cpp $(HEADERS)
 $(OUTPUTDIR):
 	@mkdir "$(OUTPUTDIR)"
 
+run: $(PROG)
+	./$(PROG)
+
 clean:
-	@del /q "$(OUTPUTDIR)" 
-	@del /q $(PROG)
+	@rm -rf "$(OUTPUTDIR)" 
+	@rm -f $(PROG)
 
 
-.PHONY: all clean
+.PHONY: all clean run
