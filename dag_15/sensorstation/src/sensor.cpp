@@ -14,7 +14,9 @@ TemperatureSensor::TemperatureSensor(std::string name, double temperature)
 
 std::string TemperatureSensor::reading() const {
     // TODO: Formatera temperaturen och enheten C med std::ostringstream.
-    return "TODO temperatur";
+    std::ostringstream text;
+    text << temperature_ << " grader C";
+    return text.str();
 }
 
 DoorSensor::DoorSensor(std::string name, bool open)
@@ -22,5 +24,5 @@ DoorSensor::DoorSensor(std::string name, bool open)
 
 std::string DoorSensor::reading() const {
     // TODO: Returnera "Öppen" eller "Stängd" beroende på open_.
-    return "TODO dörrstatus";
+    return open_ ? "Öppen" : "Stängd";
 }
